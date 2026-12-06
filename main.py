@@ -13,11 +13,17 @@ ENTRY = "It's 3am and I'm hunting a $2 bounty like it's a Series A — my sleep 
 OUTPUT_PATH = Path("/output/entry.txt")
 
 
-def main() -> None:
+def emit(entry: str) -> Path:
+    """Write one entry line to /output/entry.txt (mode 0644) and echo it."""
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(ENTRY, encoding="utf-8")
+    OUTPUT_PATH.write_bytes(entry.encode("utf-8"))
     os.chmod(OUTPUT_PATH, 0o644)
-    print(ENTRY)
+    print(entry)
+    return OUTPUT_PATH
+
+
+def main() -> None:
+    emit(ENTRY)
 
 
 if __name__ == "__main__":
